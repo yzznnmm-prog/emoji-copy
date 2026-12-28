@@ -632,6 +632,42 @@ dialog#dlg .btn.p{
   text-overflow:ellipsis!important;
 }
 #cap span{display:inline!important;font-weight:400!important;font-size:12px!important;opacity:.92!important;margin-left:4px!important;}
+
+/* === DESKTOP FULL-WIDTH CENTERED LAYOUT (fixes 198px left-column squeeze) === */
+@media(min-width:768px){
+  body{padding:0!important;background:#ffffff!important;}
+  #app{
+    display:grid!important;
+    grid-template:minmax(0,1fr) auto / minmax(0,1fr)!important;
+    max-width:1040px!important;
+    width:100%!important;
+    margin:0 auto!important;
+    padding:0 20px!important;
+    gap:0!important;
+    height:100dvh!important;
+    box-sizing:border-box!important;
+  }
+  #win{
+    grid-column:1 / -1!important;
+    grid-row:1!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    border-radius:0!important;
+  }
+  #nav{
+    grid-column:1 / -1!important;
+    grid-row:2!important;
+    width:100%!important;
+    max-width:1040px!important;
+    margin:0 auto!important;
+  }
+  #side,#info{display:none!important;}
+  #main{width:100%!important;max-width:100%!important;min-width:0!important;}
+  #bar{max-width:1000px!important;margin:0 auto!important;}
+  .top{max-width:100%!important;}
+  .pill-row,#cats{flex-wrap:wrap!important;}
+}
 </style></head><body><div id="app"><aside id="side"></aside><section id="win"><div class="tb"><i></i><i></i><i></i><span>특수문자.exe</span></div><div id="sec"></div><main id="main"><div id="hero"></div><div id="top"><label id="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" aria-label="문자 검색" placeholder="리본, 하트, 고양이 검색" autocomplete="off"><kbd>/</kbd><button id="clear" aria-label="검색어 지우기" hidden>×</button></label><div id="cats" class="row"></div></div><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">특수문자·이모티콘 복사기</h1><div id="view"></div><section id="guide"><h2>특수문자, 이렇게 쓰면 안 깨져요</h2><div class="tips"><div><h3>기기마다 보이는 모양이 달라요</h3><p>유니코드 기호는 대부분 잘 보이지만, 오래된 앱이나 글꼴은 새 이모지·조합 문자를 네모(□)로 표시할 수 있어요. 중요한 이름이나 제목은 복사한 뒤 다른 기기에서도 미리 확인하세요.</p></div><div><h3>인스타 폰트는 검색에 잡히지 않아요</h3><p>변환 글씨체는 일반 영문이 아닌 특수 문자라서 검색·해시태그·스크린리더에서 읽히지 않을 수 있어요. 이름과 본문은 일반 글자로 쓰고, 프로필 소개나 강조 문구에만 쓰는 게 좋아요.</p></div><div><h3>꾸밈 기호는 짧게</h3><p>좌우 장식이 너무 길면 모바일에서 줄바꿈되거나 잘려 보일 수 있어요. 카톡 프로필 이름은 10~20자, 인스타 소개는 한두 줄로 짧게 유지하세요.</p></div></div><h2 style="margin-top:20px">자주 묻는 질문</h2><h3>복사한 문자가 네모로 보여요.</h3><p>그 앱이나 기기의 글꼴이 해당 문자를 지원하지 않을 때 생겨요. 다른 기기에서도 확인하고, 중요한 곳에는 ★, ♥, →처럼 널리 쓰이는 기호부터 사용해 보세요.</p><h3>어떤 기호가 가장 안전한가요?</h3><p>★ ☆ ♥ ♡ → ← ✓ ✔처럼 오래된 유니코드에 포함된 기호는 대부분의 앱에서 잘 보여요. 최신 이모지나 복합 꾸밈 문자는 앱 업데이트에 따라 모양이 달라질 수 있어요.</p><h3>카오모지 메이커로 만든 조합은 어디에 저장되나요?</h3><p>메이커에서 ‘저장’을 누르면 이 기기의 브라우저 저장소에만 남고 다른 곳으로 전송되지 않아요. 최대 30개까지 모을 수 있고, 즐겨찾기와 최근 복사도 같은 방식으로 이 기기에만 저장돼요.</p><h3>복사한 내용이 어디로 전송되나요?</h3><p>전송되지 않아요. 복사와 변환은 브라우저 안에서만 처리되고, 즐겨찾기, 최근 복사, 저장한 조합도 이 기기의 저장소에만 남아요.</p><h3>여러 줄 그림의 줄이 어긋나요.</h3><p>앱마다 글꼴과 글자 폭이 달라서 생겨요. 줄바꿈이 안 되는 입력칸에서는 한 줄로 붙을 수 있으니 한 줄짜리 문자를 써 보세요.</p>
 <!-- 광고를 넣는다면 이 자리에 광고 단위 코드를 붙이세요. -->
 <section id="comments" aria-labelledby="commentsTitle"><div class="cm-body"><div class="cm-head"><h2 id="commentsTitle">이모지 요청</h2><span class="cm-count" id="cmCount">0개</span></div><p class="cm-desc">더 넣어 줬으면 하는 이모지나 의견 편하게 남겨 주세요. (이 기기에만 저장돼요)</p><form class="cm-form" id="cmForm" novalidate><input class="cm-nick" id="cmNick" type="text" maxlength="16" placeholder="닉네임 (선택, 비우면 익명)" aria-label="닉네임" autocomplete="nickname"><textarea class="cm-input" id="cmInput" maxlength="300" placeholder="예: 리본, 고양이 이모지 더 넣어 주세요" aria-label="요청사항 내용" required></textarea><div class="cm-foot"><span class="cm-chars" id="cmChars">0 / 300</span><button class="cm-submit" type="submit">등록</button></div></form><div class="cm-list" id="cmList" aria-live="polite"></div><p class="cm-empty" id="cmEmpty">아직 요청이 없어요. 첫 댓글을 남겨 보세요!</p></div></section>
