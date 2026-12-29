@@ -707,6 +707,57 @@ button.m.ml,button.m.art,button.m[data-ml="1"]{
 .t.m,.t{box-sizing:border-box!important;max-width:100%!important;overflow:hidden!important;}
 .t button.m{box-sizing:border-box!important;max-width:100%!important;overflow:hidden!important;}
 .t button.m span{max-width:100%!important;overflow:hidden!important;white-space:pre!important;font-size:clamp(10px,3vw,13px)!important;}
+
+/* === ESIO Ably store card (bottom, above footer) === */
+#esioCard{
+  margin:18px 0 4px!important;
+  padding:18px 14px 16px!important;
+  border:1px solid var(--c-line,#d8cdc9)!important;
+  border-radius:16px!important;
+  background:var(--c-pink,#f9ecef)!important;
+  text-align:center!important;
+}
+#esioCard .esio-badge{
+  display:inline-block;
+  padding:3px 11px;
+  border:1px solid var(--c-line,#d8cdc9);
+  border-radius:999px;
+  background:var(--c-blue,#e4e9fb);
+  color:var(--c-ink,#5d4a44);
+  font:700 11px/1.4 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  letter-spacing:.06em;
+}
+#esioCard p{
+  margin:8px 0 12px!important;
+  font-size:13.5px!important;
+  line-height:1.6!important;
+  color:var(--c-ink,#5d4a44)!important;
+}
+#esioCard a.esio-go{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:40px;
+  max-width:100%;
+  padding:0 20px;
+  border:1px solid var(--c-line-strong,#a79791)!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:var(--c-ink,#5d4a44)!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+}
+#esioCard a.esio-go:hover,
+#esioCard a.esio-go:active{
+  background:var(--c-blue,#e4e9fb)!important;
+}
+@media(max-width:767px){
+  #esioCard{margin-bottom:8px!important;}
+  #main{padding-bottom:34px!important;}
+}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">
 {
@@ -730,6 +781,11 @@ button.m.ml,button.m.art,button.m[data-ml="1"]{
 </head><body><div id="app"><aside id="side"></aside><section id="win"><div class="tb"><i></i><i></i><i></i><span>특수문자.exe</span></div><div id="sec"></div><main id="main"><div id="hero"></div><div id="top"><label id="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" aria-label="문자 검색" placeholder="리본, 하트, 고양이 검색" autocomplete="off"><kbd>/</kbd><button id="clear" aria-label="검색어 지우기" hidden>×</button></label><div id="cats" class="row"></div></div><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">특수문자·이모티콘 복사기</h1><div id="view"></div><section id="guide"><h2>특수문자, 이렇게 쓰면 안 깨져요</h2><div class="tips"><div><h3>기기마다 보이는 모양이 달라요</h3><p>유니코드 기호는 대부분 잘 보이지만, 오래된 앱이나 글꼴은 새 이모지·조합 문자를 네모(□)로 표시할 수 있어요. 중요한 이름이나 제목은 복사한 뒤 다른 기기에서도 미리 확인하세요.</p></div><div><h3>인스타 폰트는 검색에 잡히지 않아요</h3><p>변환 글씨체는 일반 영문이 아닌 특수 문자라서 검색·해시태그·스크린리더에서 읽히지 않을 수 있어요. 이름과 본문은 일반 글자로 쓰고, 프로필 소개나 강조 문구에만 쓰는 게 좋아요.</p></div><div><h3>꾸밈 기호는 짧게</h3><p>좌우 장식이 너무 길면 모바일에서 줄바꿈되거나 잘려 보일 수 있어요. 카톡 프로필 이름은 10~20자, 인스타 소개는 한두 줄로 짧게 유지하세요.</p></div></div><h2 style="margin-top:20px">자주 묻는 질문</h2><h3>복사한 문자가 네모로 보여요.</h3><p>그 앱이나 기기의 글꼴이 해당 문자를 지원하지 않을 때 생겨요. 다른 기기에서도 확인하고, 중요한 곳에는 ★, ♥, →처럼 널리 쓰이는 기호부터 사용해 보세요.</p><h3>어떤 기호가 가장 안전한가요?</h3><p>★ ☆ ♥ ♡ → ← ✓ ✔처럼 오래된 유니코드에 포함된 기호는 대부분의 앱에서 잘 보여요. 최신 이모지나 복합 꾸밈 문자는 앱 업데이트에 따라 모양이 달라질 수 있어요.</p><h3>카오모지 메이커로 만든 조합은 어디에 저장되나요?</h3><p>메이커에서 ‘저장’을 누르면 이 기기의 브라우저 저장소에만 남고 다른 곳으로 전송되지 않아요. 최대 30개까지 모을 수 있고, 즐겨찾기와 최근 복사도 같은 방식으로 이 기기에만 저장돼요.</p><h3>복사한 내용이 어디로 전송되나요?</h3><p>전송되지 않아요. 복사와 변환은 브라우저 안에서만 처리되고, 즐겨찾기, 최근 복사, 저장한 조합도 이 기기의 저장소에만 남아요.</p><h3>여러 줄 그림의 줄이 어긋나요.</h3><p>앱마다 글꼴과 글자 폭이 달라서 생겨요. 줄바꿈이 안 되는 입력칸에서는 한 줄로 붙을 수 있으니 한 줄짜리 문자를 써 보세요.</p>
 <!-- 광고를 넣는다면 이 자리에 광고 단위 코드를 붙이세요. -->
 <section id="comments" aria-labelledby="commentsTitle"><div class="cm-body"><div class="cm-head"><h2 id="commentsTitle">이모지 요청</h2><span class="cm-count" id="cmCount">0개</span></div><p class="cm-desc">더 넣어 줬으면 하는 이모지나 의견 편하게 남겨 주세요. (이 기기에만 저장돼요)</p><form class="cm-form" id="cmForm" novalidate><input class="cm-nick" id="cmNick" type="text" maxlength="16" placeholder="닉네임 (선택, 비우면 익명)" aria-label="닉네임" autocomplete="nickname"><textarea class="cm-input" id="cmInput" maxlength="300" placeholder="예: 리본, 고양이 이모지 더 넣어 주세요" aria-label="요청사항 내용" required></textarea><div class="cm-foot"><span class="cm-chars" id="cmChars">0 / 300</span><button class="cm-submit" type="submit">등록</button></div></form><div class="cm-list" id="cmList" aria-live="polite"></div><p class="cm-empty" id="cmEmpty">아직 요청이 없어요. 첫 댓글을 남겨 보세요!</p></div></section>
+<section id="esioCard" aria-label="esio 에이블리 스토어">
+<span class="esio-badge">made by esio</span>
+<p>이 사이트가 마음에 드셨다면, 예쁜 데일리룩 보러 놀러 오세요 ♡</p>
+<a class="esio-go" href="https://a-bly.com/app/markets/111745/" target="_blank" rel="noopener noreferrer">esio 에이블리 구경하기 →</a>
+</section>
 <footer>특수문자·이모티콘 복사기 · 복사한 내용은 어디에도 전송되지 않아요. <a id="contact" hidden target="_blank" rel="noopener">문자 추가 요청하기</a></footer></section></main></section><aside id="panel"></aside><div id="foot"><div id="bar" hidden></div><nav class="tabs" id="tabs"></nav></div></div><div id="cap" role="status"></div><dialog id="dlg" aria-labelledby="dlgt"><div class="tb"><i></i><i></i><i></i><span>copy.exe</span></div><div><b id="dlgt">직접 복사해 주세요</b><p class="note">앱에선 자동 복사가 막혀 있어요. 아래 선택된 글자를 한 번 더 탭해서 ‘복사’를 눌러 주세요.</p><textarea id="dlgx" readonly aria-label="복사할 내용"></textarea><form method="dialog"><button class="btn p">닫기</button></form></div></dialog><noscript>이 사이트를 쓰려면 자바스크립트를 켜 주세요.</noscript>
 <script>
 /* 요청 받을 주소(구글폼, 인스타그램 등)를 따옴표 안에 넣으면 하단에 ‘문자 추가 요청하기’가 나타나요. */
