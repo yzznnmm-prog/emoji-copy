@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yzznnmm-prog.github.io/emoji-copy/sitemap.xml
