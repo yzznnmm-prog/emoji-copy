@@ -792,6 +792,8 @@ nav.tabs button{position:relative}
 .memo-chip:hover,.memo-chip:active{background:var(--c-blue,#e4e9fb)!important;border-color:var(--c-line-strong,#a79791)!important}
 .memo-empty{margin-top:8px;font-size:12.5px;color:var(--c-sub,#9a8983)}
 @media(min-width:768px){#memo{min-height:320px}.memo-acts{grid-template-columns:200px 140px;justify-content:start}}
+/* 8개로 줄인 카테고리를 390px에서 한눈에: 두 줄로 정돈 */
+@media(max-width:767px){#cats{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px!important}}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">
 {
@@ -989,7 +991,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  if(b.className==='m'){st.sel=t.dataset.c;st.done=await copy(st.sel);document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');if(st.done){t.classList.add('ok');setTimeout(()=>t.classList.remove('ok'),500)}return info()}
  if(d.copy!=null){await copy(d.copy);return}
  if('memoCopy' in d){const ta=$('#memo'),v=ta?ta.value:memoText;if(!v.trim()){cap('메모가 비어 있어요');return}const before=st.rec.slice();await copy(v);st.rec=before;persist();return}
- if('memoClear' in d){const ta=$('#memo');if(!(ta?ta.value:memoText)){cap('이미 비어 있어요');return}if(!b.dataset.sure){b.dataset.sure='1';b.textContent='한 번 더 누르면 지워져요';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='비우기'}},3000);return}clearTimeout(b._t);delete b.dataset.sure;b.textContent='비우기';if(ta)ta.value='';memoSave('');cap('메모장을 비웠어요');if(ta)ta.focus();return}
+ if('memoClear' in d){const ta=$('#memo');if(!(ta?ta.value:memoText)){cap('이미 비어 있어요');return}if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 비울까요?';clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='비우기'}},6000);return}clearTimeout(b._t);delete b.dataset.sure;b.textContent='비우기';if(ta)ta.value='';memoSave('');cap('메모장을 비웠어요');if(ta)ta.focus();return}
  if(d.memoIns!=null){const ta=$('#memo');if(!ta)return;const v=ta.value,s=ta.selectionStart??v.length,e2=ta.selectionEnd??s;ta.value=v.slice(0,s)+d.memoIns+v.slice(e2);const p=s+d.memoIns.length;ta.focus();try{ta.setSelectionRange(p,p)}catch{}memoSave(ta.value);return}
  if(d.memoAdd!=null){const t=d.memoAdd==='tray'?sub(st.tray.join('')):sub(st.sel||'');if(!t)return;memoSave((memoText&&!memoText.endsWith('\n')?memoText+'\n':'')+t);cap('메모장에 담았어요',t);return}
  if(d.th){st.th=+d.th;const y=$('#main').scrollTop;draw();$('#main').scrollTop=y;return}if(d.fav)return fav(d.fav);if(d.add){st.tray.push(sub(d.add));cap('조합함에 담았어요♥',sub(d.add));return info()}if('undo' in d){st.tray.pop();return info()}if('empty' in d){st.tray=[];return info()}
